@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # URL Shortener
 
 
@@ -88,6 +87,3 @@ curl -i http://localhost:3000/<code-from-above>
 
 - Days 4-5: click analytics, custom alias, expiry, rate limiting
 - Days 6-7: QR code, stats page, deployment
-=======
-# url-shortener
->>>>>>> 4183f8de44707bf20c08afa9a5b777d067eb10df
