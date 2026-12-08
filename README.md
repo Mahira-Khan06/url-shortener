@@ -2,7 +2,7 @@
 
 A small URL shortener with QR codes, click stats, custom aliases, link expiry and user accounts.
 
-**Stack:** Node.js, Express, SQLite (better-sqlite3), plain HTML/CSS/JS. No frontend framework.
+**Stack:** Node.js, Express, SQLite (better-sqlite3).
 
 ## Features
 
