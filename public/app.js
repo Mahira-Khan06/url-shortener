@@ -12,28 +12,38 @@ const shortUrlEl = document.getElementById('short-url');
 const originalEl = document.getElementById('original');
 const expiryNoteEl = document.getElementById('expiry-note');
 const copyBtn = document.getElementById('copy-btn');
+const qrImg = document.getElementById('qr-img');
+const statsLink = document.getElementById('stats-link');
+const qrDownload = document.getElementById('qr-download');
+const authHint = document.getElementById('auth-hint');
 
 let copyTimer;
 
 // Shows "localhost:3000/" or "your-domain.com/" in front of the alias box.
 aliasPrefix.textContent = `${location.host}/`;
 
+// Logged-out visitors can still shorten links, so just point out what they miss.
+window.userPromise.then((user) => {
+  authHint.hidden = Boolean(user);
+});
+
 function showError(message) {
   errorEl.textContent = message;
 }
 
-function formatDate(iso) {
-  return new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
-}
-
 function showResult(data) {
+  const code = encodeURIComponent(data.code);
+
   resultLabel.textContent = data.existing
     ? 'This URL was already shortened. Here is the existing link.'
     : 'Your short link';
   shortUrlEl.textContent = data.shortUrl;
   shortUrlEl.href = data.shortUrl;
   originalEl.textContent = `Redirects to ${data.longUrl}`;
-  expiryNoteEl.textContent = data.expiresAt ? `Expires ${formatDate(data.expiresAt)}` : '';
+  expiryNoteEl.textContent = data.expiresAt ? `Expires ${window.formatDate(data.expiresAt, true)}` : '';
+  qrImg.src = `/api/qr/${code}`;
+  statsLink.href = `/stats/${code}`;
+  qrDownload.href = `/api/qr/${code}?download=1`;
   copyBtn.textContent = 'Copy';
   resultEl.hidden = false;
 }
@@ -59,23 +69,12 @@ form.addEventListener('submit', async (event) => {
   submitBtn.textContent = 'Shortening';
 
   try {
-    const res = await fetch('/api/shorten', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
+    const { ok, status, data } = await window.api('/api/shorten', { method: 'POST', body: payload });
 
-    let data = {};
-    try {
-      data = await res.json();
-    } catch {
-      /* keep the empty object */
-    }
-
-    if (!res.ok) {
+    if (!ok) {
       showError(data.error || 'Something went wrong. Try again.');
       // Alias problems live inside the collapsed options, so open them.
-      if (res.status === 409 || (res.status === 400 && /alias/i.test(data.error || ''))) {
+      if (status === 409 || (status === 400 && /alias/i.test(data.error || ''))) {
         optionsEl.open = true;
         aliasInput.focus();
       }
@@ -91,18 +90,7 @@ form.addEventListener('submit', async (event) => {
 });
 
 copyBtn.addEventListener('click', async () => {
-  const text = shortUrlEl.textContent;
-  try {
-    await navigator.clipboard.writeText(text);
-  } catch {
-    // Fallback for browsers or contexts without the Clipboard API
-    const temp = document.createElement('textarea');
-    temp.value = text;
-    document.body.appendChild(temp);
-    temp.select();
-    document.execCommand('copy');
-    temp.remove();
-  }
+  await window.copyText(shortUrlEl.textContent);
   copyBtn.textContent = 'Copied';
   clearTimeout(copyTimer);
   copyTimer = setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1800);

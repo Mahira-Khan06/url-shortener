@@ -50,7 +50,8 @@ const ALIAS_PATTERN = /^[A-Za-z0-9_-]+$/;
 
 const RESERVED_ALIASES = new Set([
   'api', 'health', 'stats', 'admin', 'static', 'assets', 'index',
-  'login', 'logout', 'signup', 'favicon', 'robots', 'expired',
+  'login', 'logout', 'signup', 'register', 'account', 'dashboard', 'qr',
+  'favicon', 'robots', 'expired', '404',
 ]);
 
 /**
@@ -79,6 +80,7 @@ function validateAlias(input) {
   }
   return { ok: true, alias };
 }
+
 const MAX_EXPIRY_HOURS = 24 * 365; // one year
 
 /**
@@ -106,3 +108,24 @@ module.exports.validateAlias = validateAlias;
 module.exports.validateExpiry = validateExpiry;
 module.exports.isExpired = isExpired;
 module.exports.RESERVED_ALIASES = RESERVED_ALIASES;
+
+const USERNAME_PATTERN = /^[A-Za-z0-9_]{3,30}$/;
+const PASSWORD_MIN = 8;
+const PASSWORD_MAX = 128;
+
+function validateUsername(input) {
+  if (typeof input !== 'string' || !USERNAME_PATTERN.test(input.trim())) {
+    return { ok: false, error: 'The username must be 3-30 characters: letters, numbers or underscores.' };
+  }
+  return { ok: true, username: input.trim() };
+}
+
+function validatePassword(input) {
+  if (typeof input !== 'string' || input.length < PASSWORD_MIN || input.length > PASSWORD_MAX) {
+    return { ok: false, error: `The password must be ${PASSWORD_MIN}-${PASSWORD_MAX} characters long.` };
+  }
+  return { ok: true, password: input };
+}
+
+module.exports.validateUsername = validateUsername;
+module.exports.validatePassword = validatePassword;

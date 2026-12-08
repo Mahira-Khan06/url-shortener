@@ -8,9 +8,14 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+  <header class="topbar">
+    <a class="brand" href="/">Short links</a>
+    <nav id="nav" aria-label="Account"></nav>
+  </header>
+
   <main>
     <h1>Paste a long link. Get a short one.</h1>
-    <p class="lede">Short links redirect straight to the original page. Nothing to sign up for.</p>
+    <p class="lede">Short links redirect straight to the original page, with a QR code and click stats for each one.</p>
 
     <section class="panel">
       <form id="shorten-form" novalidate>
@@ -57,12 +62,25 @@
         </div>
         <div class="original" id="original"></div>
         <div class="original" id="expiry-note"></div>
+
+        <div class="result-extras">
+          <img id="qr-img" class="qr" width="132" height="132" alt="QR code for the short link">
+          <div class="result-links">
+            <a id="stats-link" href="#">View stats</a>
+            <a id="qr-download" href="#">Download QR code</a>
+          </div>
+        </div>
       </div>
+
+      <p id="auth-hint" class="hint" hidden>
+        <a href="/login">Log in</a> to see, manage and delete your links later.
+      </p>
     </section>
   </main>
 
   <footer>Links last until you set them to expire.</footer>
 
+  <script src="/nav.js"></script>
   <script src="/app.js"></script>
 </body>
 </html>

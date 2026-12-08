@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Link stats</title>
+  <meta name="theme-color" content="#4a0f1c">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar wide">
+    <a class="brand" href="/">Short links</a>
+    <nav id="nav" aria-label="Account"></nav>
+  </header>
+
+  <main class="wide">
+    <h1 id="heading">Link stats</h1>
+    <p id="error" class="error on-dark" role="alert" aria-live="polite"></p>
+
+    <div id="content" hidden>
+      <p class="lede" id="target"></p>
+
+      <section class="panel">
+        <div class="stat-grid">
+          <div class="stat stat-main">
+            <span class="stat-value" id="clicks">0</span>
+            <span class="stat-label">total clicks</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value small" id="last-click">None yet</span>
+            <span class="stat-label">last click</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value small" id="created">-</span>
+            <span class="stat-label">created</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value small" id="expiry">Never</span>
+            <span class="stat-label">expires</span>
+          </div>
+        </div>
+
+        <h2>Clicks, last 14 days</h2>
+        <div id="chart" class="chart" role="img" aria-label="Bar chart of clicks per day"></div>
+        <div class="chart-axis"><span id="axis-start"></span><span id="axis-peak"></span><span id="axis-end"></span></div>
+
+        <div class="stats-lower">
+          <div>
+            <h2>Top referrers</h2>
+            <ul id="referrers" class="referrers"></ul>
+            <p id="no-referrers" class="hint" hidden>No referrer data yet. Direct visits and QR scans have none.</p>
+          </div>
+          <div class="qr-block">
+            <h2>QR code</h2>
+            <img id="qr-img" class="qr" width="148" height="148" alt="QR code for the short link">
+            <a id="qr-download" class="small-link" href="#">Download SVG</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>Chart days are UTC dates.</footer>
+
+  <script src="/nav.js"></script>
+  <script src="/stats.js"></script>
+</body>
+</html>

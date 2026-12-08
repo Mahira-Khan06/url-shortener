@@ -1,0 +1,27 @@
+# Render Blueprint: New > Blueprint > pick this repo.
+#
+# IMPORTANT: this app stores data in a SQLite file. On Render's free plan the
+# filesystem is wiped on every restart, redeploy and idle spin-down, so links
+# and accounts do not survive. That is fine for a demo. To keep data, use a
+# paid plan, uncomment the disk below, and set DATA_DIR to its mount path.
+# (Plan names and prices change, so check Render's current pricing page.)
+services:
+  - type: web
+    name: url-shortener
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: TRUST_PROXY
+        value: "1"
+      # BASE_URL is read from RENDER_EXTERNAL_URL automatically.
+      # - key: DATA_DIR
+      #   value: /var/data
+    # disk:
+    #   name: data
+    #   mountPath: /var/data
+    #   sizeGB: 1
