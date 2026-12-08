@@ -179,3 +179,73 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   button { transition: none; }
 }
+
+.options {
+  margin-top: 1rem;
+}
+
+.options summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--maroon-700);
+  width: fit-content;
+}
+
+.options-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1.4fr 1fr;
+  margin-top: 1rem;
+}
+
+.field label { font-size: 0.9rem; }
+
+.alias-field {
+  display: flex;
+  align-items: stretch;
+  background: #fff;
+  border: 1.5px solid var(--rose-300);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.alias-field:focus-within {
+  outline: 3px solid var(--maroon-500);
+  outline-offset: 2px;
+}
+
+#alias-prefix {
+  display: flex;
+  align-items: center;
+  padding: 0 0.6rem;
+  background: var(--blush-100);
+  color: var(--maroon-700);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.alias-field input {
+  border: 0;
+  border-radius: 0;
+  outline: none;
+}
+
+select {
+  width: 100%;
+  font: inherit;
+  padding: 0.8rem 0.9rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid var(--rose-300);
+  border-radius: 8px;
+}
+
+.hint {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+  color: #6b4a50;
+}
+
+@media (max-width: 480px) {
+  .options-grid { grid-template-columns: 1fr; }
+}
