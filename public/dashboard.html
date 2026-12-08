@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My links</title>
+  <meta name="theme-color" content="#4a0f1c">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar wide">
+    <a class="brand" href="/">Short links</a>
+    <nav id="nav" aria-label="Account"></nav>
+  </header>
+
+  <main class="wide">
+    <h1>My links</h1>
+    <p class="lede" id="summary">Loading your links.</p>
+
+    <p id="error" class="error on-dark" role="alert" aria-live="assertive"></p>
+    <div id="links" class="link-list"></div>
+    <p id="empty" class="empty" hidden>
+      You have not created any links yet while logged in.
+      <a href="/">Create one</a>
+    </p>
+  </main>
+
+  <footer>Links created while logged out are not listed here.</footer>
+
+  <script src="/nav.js"></script>
+  <script src="/dashboard.js"></script>
+</body>
+</html>
