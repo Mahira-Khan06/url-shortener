@@ -20,21 +20,48 @@
                  placeholder="https://example.com/a/very/long/page" required>
           <button id="submit-btn" type="submit">Shorten</button>
         </div>
+
+        <details class="options">
+          <summary>Options</summary>
+          <div class="options-grid">
+            <div class="field">
+              <label for="alias-input">Custom alias</label>
+              <div class="alias-field">
+                <span id="alias-prefix" aria-hidden="true"></span>
+                <input id="alias-input" type="text" autocomplete="off" maxlength="30"
+                       placeholder="my-portfolio" spellcheck="false">
+              </div>
+              <p class="hint">3-30 letters, numbers, hyphens or underscores. Leave empty for a random code.</p>
+            </div>
+            <div class="field">
+              <label for="expiry-select">Link expires</label>
+              <select id="expiry-select">
+                <option value="">Never</option>
+                <option value="1">After 1 hour</option>
+                <option value="24">After 1 day</option>
+                <option value="168">After 7 days</option>
+                <option value="720">After 30 days</option>
+              </select>
+            </div>
+          </div>
+        </details>
+
         <p id="error" class="error" role="alert" aria-live="assertive"></p>
       </form>
 
       <div id="result" class="result" hidden>
-        <p>Your short link</p>
+        <p id="result-label">Your short link</p>
         <div class="row">
           <div class="short-link"><a id="short-url" href="#" target="_blank" rel="noopener"></a></div>
           <button id="copy-btn" type="button">Copy</button>
         </div>
         <div class="original" id="original"></div>
+        <div class="original" id="expiry-note"></div>
       </div>
     </section>
   </main>
 
-  <footer>Links never expire for now.</footer>
+  <footer>Links last until you set them to expire.</footer>
 
   <script src="/app.js"></script>
 </body>
