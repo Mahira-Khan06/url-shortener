@@ -16,7 +16,7 @@ function validateUrl(input, ownHost) {
   if (raw.length > MAX_URL_LENGTH) {
     return { ok: false, error: `That URL is too long. The limit is ${MAX_URL_LENGTH} characters.` };
   }
-  
+
   const hasScheme = /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(raw);
   const candidate = hasScheme ? raw : `https://${raw}`;
 
@@ -43,3 +43,66 @@ function validateUrl(input, ownHost) {
 }
 
 module.exports = { validateUrl, MAX_URL_LENGTH };
+
+const ALIAS_MIN = 3;
+const ALIAS_MAX = 30;
+const ALIAS_PATTERN = /^[A-Za-z0-9_-]+$/;
+
+const RESERVED_ALIASES = new Set([
+  'api', 'health', 'stats', 'admin', 'static', 'assets', 'index',
+  'login', 'logout', 'signup', 'favicon', 'robots', 'expired',
+]);
+
+/**
+ * Returns { ok: true, alias } (alias is null when none was given)
+ * or { ok: false, error }.
+ */
+function validateAlias(input) {
+  if (input === undefined || input === null || input === '') {
+    return { ok: true, alias: null };
+  }
+  if (typeof input !== 'string') {
+    return { ok: false, error: 'The alias must be text.' };
+  }
+
+  const alias = input.trim();
+  if (alias === '') return { ok: true, alias: null };
+
+  if (alias.length < ALIAS_MIN || alias.length > ALIAS_MAX) {
+    return { ok: false, error: `The alias must be ${ALIAS_MIN}-${ALIAS_MAX} characters long.` };
+  }
+  if (!ALIAS_PATTERN.test(alias)) {
+    return { ok: false, error: 'The alias can only use letters, numbers, hyphens and underscores.' };
+  }
+  if (RESERVED_ALIASES.has(alias.toLowerCase())) {
+    return { ok: false, error: 'That alias is reserved. Choose another one.' };
+  }
+  return { ok: true, alias };
+}
+const MAX_EXPIRY_HOURS = 24 * 365; // one year
+
+/**
+ * Turns "expires in N hours" into an ISO timestamp.
+ * Returns { ok: true, expiresAt } (null means never) or { ok: false, error }.
+ */
+function validateExpiry(hours, now = new Date()) {
+  if (hours === undefined || hours === null || hours === '') {
+    return { ok: true, expiresAt: null };
+  }
+
+  const n = Number(hours);
+  if (!Number.isFinite(n) || n <= 0 || n > MAX_EXPIRY_HOURS) {
+    return { ok: false, error: 'Choose an expiry between 1 hour and 1 year.' };
+  }
+
+  return { ok: true, expiresAt: new Date(now.getTime() + n * 3600 * 1000).toISOString() };
+}
+
+function isExpired(expiresAt, now = new Date()) {
+  return Boolean(expiresAt) && new Date(expiresAt) <= now;
+}
+
+module.exports.validateAlias = validateAlias;
+module.exports.validateExpiry = validateExpiry;
+module.exports.isExpired = isExpired;
+module.exports.RESERVED_ALIASES = RESERVED_ALIASES;
