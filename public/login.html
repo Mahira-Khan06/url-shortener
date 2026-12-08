@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in</title>
+  <meta name="theme-color" content="#4a0f1c">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">Short links</a>
+    <nav id="nav" aria-label="Account"></nav>
+  </header>
+
+  <main>
+    <h1 id="title">Log in</h1>
+    <p class="lede" id="subtitle">See, manage and delete the links you create.</p>
+
+    <section class="panel">
+      <form id="auth-form" novalidate>
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" type="text" autocomplete="username" maxlength="30"
+                 autocapitalize="none" spellcheck="false" required>
+        </div>
+        <div class="field spaced">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" maxlength="128" required>
+          <p class="hint" id="password-hint" hidden>At least 8 characters.</p>
+        </div>
+
+        <p id="error" class="error" role="alert" aria-live="assertive"></p>
+        <button id="submit-btn" type="submit">Log in</button>
+      </form>
+
+      <p class="switch">
+        <span id="switch-text">New here?</span>
+        <button id="switch-btn" class="text-button" type="button">Create an account</button>
+      </p>
+    </section>
+  </main>
+
+  <footer>Passwords are stored as salted scrypt hashes, never as plain text.</footer>
+
+  <script src="/nav.js"></script>
+  <script src="/login.js"></script>
+</body>
+</html>
